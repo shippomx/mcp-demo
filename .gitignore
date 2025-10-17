@@ -1,0 +1,6 @@
+/target
+.cursor/
+.vscode/
+.github/
+cache/
+out/

@@ -1,0 +1,90 @@
+[package]
+name = "ethereum-mcp-server"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# Web framework
+axum = { version = "0.7", features = ["macros", "tracing"] }
+tokio = { version = "1.0", features = ["full"] }
+tower = { version = "0.4", features = ["util"] }
+tower-http = { version = "0.5", features = ["cors", "trace"] }
+
+# MCP SDK
+rmcp = { version = "0.8.0", features = ["server"] }
+
+# Ethereum and blockchain - 使用更简单的依赖
+ethereum-types = "0.14"
+secp256k1 = { version = "0.28", features = ["recovery", "rand"] }
+k256 = { version = "0.13", features = ["ecdsa", "sha256"] }
+sha2 = "0.10"
+sha3 = "0.10"
+ripemd = "0.1"
+hex = "0.4"
+rand = "0.8"
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Error handling
+eyre = "0.6"
+thiserror = "1.0"
+anyhow = "1.0"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Async utilities
+async-trait = "0.1"
+futures = "0.3"
+
+# Crypto and keystore
+eth-keystore = "0.5"
+rpassword = "7"
+
+# Configuration
+clap = { version = "4", features = ["derive", "env"] }
+derive_builder = "0.20"
+
+# File system
+walkdir = "2.3"
+
+# HTTP client
+reqwest = { version = "0.11", features = ["json"] }
+
+# Time handling
+chrono = { version = "0.4", features = ["serde"] }
+
+# Testing
+tempfile = "3.8"
+
+# Alloy for contract interaction
+alloy = { version = "0.8", features = ["full"] }
+
+# Optional features for cloud KMS
+[features]
+aws-kms = ["alloy-signer-aws", "aws-config"]
+gcp-kms = ["alloy-signer-gcp"]
+
+[dependencies.alloy-signer-aws]
+version = "0.7"
+features = ["eip712"]
+optional = true
+
+[dependencies.aws-config]
+version = "1"
+default-features = true
+optional = true
+
+[dependencies.alloy-signer-gcp]
+version = "0.7"
+features = ["eip712"]
+optional = true
+
+# 示例配置
+[[example]]
+name = "test_uniswap_v2"
+path = "examples/test_uniswap_v2.rs"
+
